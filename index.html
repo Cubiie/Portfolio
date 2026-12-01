@@ -766,8 +766,8 @@
                 padding: 2rem 1.5rem;
             }
 
-            /* Phones and tablets: every case shows the whole video frame on top,
-               with its card under it, so nothing in the video is cropped */
+            /* Phones and tablets: each video plays inside its card, under the
+               stats, showing the whole frame (the script below moves it there) */
             .case-study {
                 min-height: 0;
                 flex-direction: column;
@@ -779,19 +779,23 @@
                 display: none;
             }
 
-            .case-study .case-bg-video {
-                position: relative;
+            .case-text .case-bg-video {
+                position: static;
+                display: block;
+                width: 100%;
                 height: auto;
                 aspect-ratio: 16 / 9;
+                border-radius: 4px;
+                margin-bottom: 2rem;
+                background: #07172A;
             }
 
-            .case-study .case-content,
-            .case-study:nth-child(odd of .case-study) .case-content {
-                padding-top: 1.5rem;
+            .case-study--banner .case-text .case-bg-video {
+                margin: 0;
             }
 
             .case-study--banner .case-content {
-                padding: 1.5rem 1.25rem 3rem;
+                padding: 3rem 1.25rem;
             }
 
             .footer {
@@ -989,6 +993,31 @@
             syncVideos();
             updateParallax();
         });
+
+        // Phones and tablets: move each case video into its card, under the
+        // stats (or under the intro on More work); move it back on wider screens
+        const phoneLayout = window.matchMedia('(max-width: 968px)');
+        const videoHomes = [...document.querySelectorAll('.case-bg-video')].map(video => ({
+            video,
+            section: video.closest('.case-study'),
+            next: video.nextElementSibling
+        }));
+
+        function placeVideos() {
+            videoHomes.forEach(({ video, section, next }) => {
+                if (phoneLayout.matches) {
+                    const anchor = section.querySelector('.case-stats') || section.querySelector('.banner-main');
+                    if (anchor && video.parentElement !== anchor.parentElement) {
+                        anchor.after(video);
+                    }
+                } else if (video.parentElement !== section) {
+                    section.insertBefore(video, next);
+                }
+                if (!reducedMotion.matches) video.play().catch(() => {});
+            });
+        }
+        placeVideos();
+        phoneLayout.addEventListener('change', placeVideos);
 
         // Smooth parallax scrolling
         let ticking = false;
