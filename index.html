@@ -157,9 +157,9 @@
 
         /* Hero Section */
         .hero {
-            height: 100vh;
-            height: 100svh;
-            min-height: 32rem;
+            min-height: 100vh;
+            min-height: 100svh;
+            padding: 3rem 0 6rem;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -313,127 +313,53 @@
             }
         }
 
-        /* About: a calm, light text section between the hero and the cases */
-        .about {
-            background: var(--paper);
-            color: var(--ink);
-            padding: 7rem 2rem 7.5rem;
-            scroll-margin-top: 0;
-        }
-
-        .about-inner {
-            max-width: 62rem;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-            grid-template-areas:
-                "body photo"
-                "body facts";
-            grid-template-rows: auto 1fr;
-            column-gap: 4rem;
-            align-items: start;
-        }
-
-        .about-body { grid-area: body; }
-        .about-facts { grid-area: facts; }
-
-        .about-photo {
-            grid-area: photo;
+        /* About me, inside the hero: photo on top, short intro and facts below the tagline */
+        .hero-photo {
             display: block;
-            width: 11rem;
-            height: 11rem;
+            width: 9.5rem;
+            height: 9.5rem;
+            margin: 0 auto 1.75rem;
             border-radius: 50%;
             object-fit: cover;
-            box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px rgba(31, 95, 191, 0.35), 0 12px 30px rgba(11, 37, 69, 0.18);
+            box-shadow: 0 0 0 3px rgba(183, 205, 235, 0.55), 0 14px 36px rgba(7, 23, 42, 0.45);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0s forwards;
         }
 
-        .about-eyebrow {
-            font-size: 0.8125rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--blue);
-            font-weight: 500;
-            margin-bottom: 1.25rem;
-        }
-
-        .about h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(2.25rem, 5vw, 3.5rem);
-            font-weight: 400;
-            line-height: 1.1;
-            letter-spacing: -0.01em;
-            margin-bottom: 1.75rem;
-        }
-
-        .about-body p {
-            font-size: 1.125rem;
-            font-weight: 300;
-            line-height: 1.75;
-            margin-bottom: 1.25rem;
+        .hero-about {
             max-width: 40rem;
+            margin: 2.25rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(183, 205, 235, 0.35);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.8s forwards;
         }
 
-        .about-body p:last-child {
-            margin-bottom: 0;
+        .hero-about p {
+            font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+            font-weight: 300;
+            line-height: 1.7;
+            color: rgba(234, 240, 247, 0.92);
+            text-wrap: pretty;
         }
 
-        .about-body strong {
+        .hero-about strong {
             font-weight: 500;
+            color: #FFFFFF;
         }
 
-        .about-facts {
+        .hero-facts {
             list-style: none;
-            border-top: 1px solid rgba(11, 37, 69, 0.15);
-            margin-top: 2.5rem;
-        }
-
-        .about-facts li {
-            padding: 1.1rem 0;
-            border-bottom: 1px solid rgba(11, 37, 69, 0.15);
-        }
-
-        .about-facts .fact-label {
-            display: block;
-            font-size: 0.75rem;
-            letter-spacing: 0.18em;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem 1.75rem;
+            margin-top: 1.25rem;
+            font-size: 0.8125rem;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            color: var(--navy-light);
             font-weight: 500;
-            margin-bottom: 0.35rem;
-        }
-
-        .about-facts .fact-value {
-            font-size: 1.05rem;
-            line-height: 1.5;
-        }
-
-        @media (max-width: 968px) {
-            .about {
-                padding: 4.5rem 1.5rem 5rem;
-            }
-
-            .about-inner {
-                grid-template-columns: 1fr;
-                grid-template-areas:
-                    "photo"
-                    "body"
-                    "facts";
-                grid-template-rows: auto;
-            }
-
-            .about-photo {
-                width: 8.5rem;
-                height: 8.5rem;
-                margin-bottom: 2rem;
-            }
-
-            .about-facts {
-                margin-top: 2.5rem;
-            }
-
-            .about-body p {
-                font-size: 1.0625rem;
-            }
+            color: var(--sky);
         }
 
         /* Case Study Section
@@ -669,6 +595,8 @@
             .hero-eyebrow,
             .hero h1,
             .hero-tagline,
+            .hero-photo,
+            .hero-about,
             .scroll-indicator,
             .scroll-indicator span {
                 animation: none;
@@ -937,43 +865,25 @@
     <section class="hero">
         <div class="hero-bg"></div>
         <div class="hero-content">
+            <img class="hero-photo" src="johan.jpg" width="320" height="320" alt="Johan Björkman" fetchpriority="high">
             <p class="hero-eyebrow">AI-Fluent MarCom &amp; Media Pro</p>
             <h1>Johan Björkman</h1>
             <p class="hero-tagline">Smarter marketing and content for&nbsp;all: <strong class="nowrap">human ideas at AI speed</strong>, from branding and strategy to 360&nbsp;media, creative work and&nbsp;influencers.</p>
+            <div class="hero-about" id="about">
+                <p>I'm a marketing communications and media professional helping brands across B2C and B2B. My background spans in-house and agency work: device and subscription marketing at <strong>Elisa</strong>, launching and growing <strong>OnePlus</strong> in Finland, and PR and influencer work at <strong>Republic</strong> for clients like Sony PlayStation and Huawei.</p>
+                <ul class="hero-facts">
+                    <li>Helsinki area, Finland</li>
+                    <li>Finland &amp; the Nordics</li>
+                    <li>B2C &amp; B2B</li>
+                </ul>
+            </div>
         </div>
-        <a href="#about" class="scroll-indicator" aria-label="Scroll to About me">
+        <a href="#elisa" class="scroll-indicator" aria-label="Scroll to my work">
             <span aria-hidden="true"></span>
         </a>
     </section>
 
     <main>
-    <!-- About me -->
-    <section class="about" id="about" aria-labelledby="about-title">
-        <div class="about-inner">
-            <div class="about-body">
-                <p class="about-eyebrow">About me</p>
-                <h2 id="about-title">Hi, I'm Johan.</h2>
-                <p>I'm a marketing communications and media professional based in the Helsinki area, Finland. I help brands grow with strategy, campaigns and content that people actually notice, across B2C and B2B in Finland and the Nordics.</p>
-                <p>My background spans both in-house and agency work: device and subscription marketing at <strong>Elisa</strong>, launching and growing <strong>OnePlus</strong> in Finland, and PR and influencer work at <strong>Republic</strong> for clients like Sony PlayStation and Huawei.</p>
-                <p>Today I pair human ideas with AI tools to plan, create and ship work faster, without losing the craft.</p>
-            </div>
-            <img class="about-photo" src="johan.jpg" width="320" height="320" alt="Johan Björkman" loading="lazy" decoding="async">
-            <ul class="about-facts">
-                <li>
-                    <span class="fact-label">Based in</span>
-                    <span class="fact-value">Helsinki area, Finland</span>
-                </li>
-                <li>
-                    <span class="fact-label">Markets</span>
-                    <span class="fact-value">Finland and the Nordics, B2C and B2B</span>
-                </li>
-                <li>
-                    <span class="fact-label">What I do</span>
-                    <span class="fact-value">Strategy and branding, campaigns and 360&nbsp;media, creative and content, social, PR and influencers, performance marketing</span>
-                </li>
-            </ul>
-        </div>
-    </section>
     <!-- Case Study 1 -->
     <section class="case-study" id="elisa" aria-labelledby="elisa-title" data-scroll>
         <div class="parallax-bg"></div>
