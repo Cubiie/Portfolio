@@ -313,6 +313,102 @@
             }
         }
 
+        /* About: a calm, light text section between the hero and the cases */
+        .about {
+            background: var(--paper);
+            color: var(--ink);
+            padding: 7rem 2rem 7.5rem;
+            scroll-margin-top: 0;
+        }
+
+        .about-inner {
+            max-width: 62rem;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-eyebrow {
+            font-size: 0.8125rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--blue);
+            font-weight: 500;
+            margin-bottom: 1.25rem;
+        }
+
+        .about h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.25rem, 5vw, 3.5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+            margin-bottom: 1.75rem;
+        }
+
+        .about-body p {
+            font-size: 1.125rem;
+            font-weight: 300;
+            line-height: 1.75;
+            margin-bottom: 1.25rem;
+            max-width: 40rem;
+        }
+
+        .about-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-body strong {
+            font-weight: 500;
+        }
+
+        .about-facts {
+            list-style: none;
+            border-top: 1px solid rgba(11, 37, 69, 0.15);
+            margin-top: 3.4rem;
+        }
+
+        .about-facts li {
+            padding: 1.1rem 0;
+            border-bottom: 1px solid rgba(11, 37, 69, 0.15);
+        }
+
+        .about-facts .fact-label {
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--navy-light);
+            font-weight: 500;
+            margin-bottom: 0.35rem;
+        }
+
+        .about-facts .fact-value {
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 968px) {
+            .about {
+                padding: 4.5rem 1.5rem 5rem;
+            }
+
+            .about-inner {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .about-facts {
+                margin-top: 0;
+            }
+
+            .about-body p {
+                font-size: 1.0625rem;
+            }
+        }
+
         /* Case Study Section
            Every case is a full-bleed background (video, image or navy pattern)
            under a navy overlay, with the text in a frosted-glass card. */
@@ -818,12 +914,38 @@
             <h1>Johan Björkman</h1>
             <p class="hero-tagline">Smarter marketing and content for&nbsp;all: <strong class="nowrap">human ideas at AI speed</strong>, from branding and strategy to 360&nbsp;media, creative work and&nbsp;influencers.</p>
         </div>
-        <a href="#elisa" class="scroll-indicator" aria-label="Scroll to my work">
+        <a href="#about" class="scroll-indicator" aria-label="Scroll to About me">
             <span aria-hidden="true"></span>
         </a>
     </section>
 
     <main>
+    <!-- About me -->
+    <section class="about" id="about" aria-labelledby="about-title">
+        <div class="about-inner">
+            <div class="about-body">
+                <p class="about-eyebrow">About me</p>
+                <h2 id="about-title">Hi, I'm Johan.</h2>
+                <p>I'm a marketing communications and media professional based in the Helsinki area, Finland. I help brands grow with strategy, campaigns and content that people actually notice, across B2C and B2B in Finland and the Nordics.</p>
+                <p>My background spans both in-house and agency work: device and subscription marketing at <strong>Elisa</strong>, launching and growing <strong>OnePlus</strong> in Finland, and PR and influencer work at <strong>Republic</strong> for clients like Sony PlayStation and Huawei.</p>
+                <p>Today I pair human ideas with AI tools to plan, create and ship work faster, without losing the craft.</p>
+            </div>
+            <ul class="about-facts">
+                <li>
+                    <span class="fact-label">Based in</span>
+                    <span class="fact-value">Helsinki area, Finland</span>
+                </li>
+                <li>
+                    <span class="fact-label">Markets</span>
+                    <span class="fact-value">Finland and the Nordics, B2C and B2B</span>
+                </li>
+                <li>
+                    <span class="fact-label">What I do</span>
+                    <span class="fact-value">Strategy and branding, campaigns and 360&nbsp;media, creative and content, social, PR and influencers, performance marketing</span>
+                </li>
+            </ul>
+        </div>
+    </section>
     <!-- Case Study 1 -->
     <section class="case-study" id="elisa" aria-labelledby="elisa-title" data-scroll>
         <div class="parallax-bg"></div>
