@@ -159,7 +159,7 @@
         .hero {
             min-height: 100vh;
             min-height: 100svh;
-            padding: 3rem 0 6rem;
+            padding: 3rem 0;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -245,51 +245,6 @@
             scroll-behavior: smooth;
         }
 
-        .scroll-indicator {
-            position: absolute;
-            bottom: 2rem;
-            left: 0;
-            right: 0;
-            margin: 0 auto;
-            width: 4rem;
-            height: 4rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            cursor: pointer;
-            opacity: 0;
-            animation: fadeInUp 1s ease-out 2.4s forwards;
-            transition: background-color 0.3s ease;
-        }
-
-        /* "Next" arrows on case sections sit above the video and are visible right away */
-        .case-study .scroll-indicator {
-            z-index: 2;
-            opacity: 1;
-            animation: none;
-            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
-        }
-
-        .scroll-indicator:hover {
-            background-color: rgba(255, 255, 255, 0.18);
-        }
-
-        .scroll-indicator:focus-visible {
-            outline: 2px solid var(--cream);
-            outline-offset: 4px;
-        }
-
-        .scroll-indicator span {
-            display: block;
-            width: 1.5rem;
-            height: 1.5rem;
-            border-left: 2px solid var(--cream);
-            border-bottom: 2px solid var(--cream);
-            transform: rotate(-45deg);
-            animation: scrollBounce 2s infinite;
-        }
-
         @keyframes fadeInUp {
             to {
                 opacity: 1;
@@ -298,18 +253,6 @@
             from {
                 opacity: 0;
                 transform: translateY(30px);
-            }
-        }
-
-        @keyframes scrollBounce {
-            0%, 20%, 50%, 80%, 100% {
-                transform: rotate(-45deg) translateY(0);
-            }
-            40% {
-                transform: rotate(-45deg) translateY(10px);
-            }
-            60% {
-                transform: rotate(-45deg) translateY(5px);
             }
         }
 
@@ -410,19 +353,14 @@
             white-space: nowrap;
         }
 
-        /* While the intro types, the facts and the arrow wait, then appear in turn */
-        .hero.is-typing .hero-facts,
-        .hero.is-typing .scroll-indicator {
+        /* While the intro types, the facts wait, then appear */
+        .hero.is-typing .hero-facts {
             animation: none;
             opacity: 0;
         }
 
         .hero.is-typed .hero-facts {
             animation: fadeInUp 0.8s ease-out 0.15s both;
-        }
-
-        .hero.is-typed .scroll-indicator {
-            animation: fadeInUp 0.8s ease-out 0.7s both;
         }
 
         /* Case Study Section
@@ -601,29 +539,6 @@
             }
         }
 
-        .case-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .case-tags {
-            list-style: none;
-        }
-
-        /* Tags are labels, not buttons, so they have no hover state */
-        .tag {
-            padding: 0.4rem 1rem;
-            border: 1px solid var(--accent);
-            border-radius: 3px;
-            color: var(--accent);
-            font-weight: 500;
-            font-size: 0.75rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
         .case-link {
             display: inline-flex;
             align-items: center;
@@ -660,9 +575,7 @@
             .hero-tagline,
             .hero-photo,
             .hero-about,
-            .hero-facts,
-            .scroll-indicator,
-            .scroll-indicator span {
+            .hero-facts {
                 animation: none;
                 opacity: 1;
             }
@@ -847,8 +760,7 @@
             margin-bottom: 1rem;
         }
 
-        .case-study--banner .case-text p,
-        .case-study--banner .case-tags {
+        .case-study--banner .case-text p {
             margin-bottom: 0;
         }
 
@@ -876,19 +788,13 @@
                 background: rgba(255, 255, 255, 0.96);
             }
 
-            /* Leave room under the card for the next arrow */
-            .case-study .case-content,
-            .case-study:nth-child(odd of .case-study) .case-content {
-                padding-bottom: 7rem;
-            }
-
             .case-study--banner .case-text {
                 grid-template-columns: 1fr;
                 padding: 2rem 1.5rem;
             }
 
-            /* Phones and tablets: every case shows the whole video frame on top,
-               with its card under it, so nothing in the video is cropped */
+            /* Phones and tablets: each video plays inside its card, under the
+               stats, showing the whole frame (the script below moves it there) */
             .case-study {
                 min-height: 0;
                 flex-direction: column;
@@ -900,19 +806,23 @@
                 display: none;
             }
 
-            .case-study .case-bg-video {
-                position: relative;
+            .case-text .case-bg-video {
+                position: static;
+                display: block;
+                width: 100%;
                 height: auto;
                 aspect-ratio: 16 / 9;
+                border-radius: 4px;
+                margin-bottom: 2rem;
+                background: #07172A;
             }
 
-            .case-study .case-content,
-            .case-study:nth-child(odd of .case-study) .case-content {
-                padding-top: 1.5rem;
+            .case-study--banner .case-text .case-bg-video {
+                margin: 0;
             }
 
             .case-study--banner .case-content {
-                padding: 1.5rem 1.25rem 3rem;
+                padding: 3rem 1.25rem;
             }
 
             .footer {
@@ -948,9 +858,6 @@
                 </ul>
             </div>
         </div>
-        <a href="#elisa" class="scroll-indicator" aria-label="Scroll to my work">
-            <span aria-hidden="true"></span>
-        </a>
     </section>
 
     <main>
@@ -974,19 +881,11 @@
                         <span class="stat-label">Annual gain in smartphone market share</span>
                     </div>
                 </div>
-                <ul class="case-tags">
-                    <li class="tag">Device &amp; 5G</li>
-                    <li class="tag">Retail Campaigns</li>
-                    <li class="tag">Partner Marketing</li>
-                </ul>
                 <a href="cases/elisa.html" class="case-link">
-                    View Case Study →
+                    View Case Study
                 </a>
             </article>
         </div>
-        <a href="#oneplus" class="scroll-indicator" aria-label="Next: OnePlus">
-            <span aria-hidden="true"></span>
-        </a>
     </section>
 
     <!-- Case Study 2 -->
@@ -1009,19 +908,11 @@
                         <span class="stat-label">Instagram followers gained</span>
                     </div>
                 </div>
-                <ul class="case-tags">
-                    <li class="tag">Product Launches</li>
-                    <li class="tag">Social &amp; Influencers</li>
-                    <li class="tag">Performance Marketing</li>
-                </ul>
                 <a href="cases/oneplus.html" class="case-link">
-                    View Case Study →
+                    View Case Study
                 </a>
             </article>
         </div>
-        <a href="#republic" class="scroll-indicator" aria-label="Next: Republic">
-            <span aria-hidden="true"></span>
-        </a>
     </section>
 
     <!-- Case Study 3 -->
@@ -1040,19 +931,11 @@
                         <span class="stat-label">Console market leadership kept for PlayStation in Finland</span>
                     </div>
                 </div>
-                <ul class="case-tags">
-                    <li class="tag">PR</li>
-                    <li class="tag">Influencer Marketing</li>
-                    <li class="tag">Events</li>
-                </ul>
                 <a href="cases/republic.html" class="case-link">
-                    View Case Study →
+                    View Case Study
                 </a>
             </article>
         </div>
-        <a href="#more-work" class="scroll-indicator" aria-label="Next: More work">
-            <span aria-hidden="true"></span>
-        </a>
     </section>
 
     <!-- More work: many smaller projects collected on one page.
@@ -1070,13 +953,8 @@
                     <p>A collection of other campaigns, launches and content projects for a range of brands, gathered in one place.</p>
                 </div>
                 <div class="banner-side">
-                    <ul class="case-tags">
-                        <li class="tag">Campaigns</li>
-                        <li class="tag">Content</li>
-                        <li class="tag">Social</li>
-                    </ul>
                     <a href="cases/more-work.html" class="case-link">
-                        See More Work →
+                        See More Work
                     </a>
                 </div>
             </article>
@@ -1171,6 +1049,31 @@
             syncVideos();
             updateParallax();
         });
+
+        // Phones and tablets: move each case video into its card, under the
+        // stats (or under the intro on More work); move it back on wider screens
+        const phoneLayout = window.matchMedia('(max-width: 968px)');
+        const videoHomes = [...document.querySelectorAll('.case-bg-video')].map(video => ({
+            video,
+            section: video.closest('.case-study'),
+            next: video.nextElementSibling
+        }));
+
+        function placeVideos() {
+            videoHomes.forEach(({ video, section, next }) => {
+                if (phoneLayout.matches) {
+                    const anchor = section.querySelector('.case-stats') || section.querySelector('.banner-main');
+                    if (anchor && video.parentElement !== anchor.parentElement) {
+                        anchor.after(video);
+                    }
+                } else if (video.parentElement !== section) {
+                    section.insertBefore(video, next);
+                }
+                if (!reducedMotion.matches) video.play().catch(() => {});
+            });
+        }
+        placeVideos();
+        phoneLayout.addEventListener('change', placeVideos);
 
         // Smooth parallax scrolling
         let ticking = false;
