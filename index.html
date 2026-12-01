@@ -326,8 +326,25 @@
             margin: 0 auto;
             display: grid;
             grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-            gap: 4rem;
+            grid-template-areas:
+                "body photo"
+                "body facts";
+            grid-template-rows: auto 1fr;
+            column-gap: 4rem;
             align-items: start;
+        }
+
+        .about-body { grid-area: body; }
+        .about-facts { grid-area: facts; }
+
+        .about-photo {
+            grid-area: photo;
+            display: block;
+            width: 11rem;
+            height: 11rem;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px rgba(31, 95, 191, 0.35), 0 12px 30px rgba(11, 37, 69, 0.18);
         }
 
         .about-eyebrow {
@@ -367,7 +384,7 @@
         .about-facts {
             list-style: none;
             border-top: 1px solid rgba(11, 37, 69, 0.15);
-            margin-top: 3.4rem;
+            margin-top: 2.5rem;
         }
 
         .about-facts li {
@@ -397,11 +414,21 @@
 
             .about-inner {
                 grid-template-columns: 1fr;
-                gap: 2.5rem;
+                grid-template-areas:
+                    "photo"
+                    "body"
+                    "facts";
+                grid-template-rows: auto;
+            }
+
+            .about-photo {
+                width: 8.5rem;
+                height: 8.5rem;
+                margin-bottom: 2rem;
             }
 
             .about-facts {
-                margin-top: 0;
+                margin-top: 2.5rem;
             }
 
             .about-body p {
@@ -930,6 +957,7 @@
                 <p>My background spans both in-house and agency work: device and subscription marketing at <strong>Elisa</strong>, launching and growing <strong>OnePlus</strong> in Finland, and PR and influencer work at <strong>Republic</strong> for clients like Sony PlayStation and Huawei.</p>
                 <p>Today I pair human ideas with AI tools to plan, create and ship work faster, without losing the craft.</p>
             </div>
+            <img class="about-photo" src="johan.jpg" width="320" height="320" alt="Johan Björkman" loading="lazy" decoding="async">
             <ul class="about-facts">
                 <li>
                     <span class="fact-label">Based in</span>
