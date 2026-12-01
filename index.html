@@ -245,51 +245,6 @@
             scroll-behavior: smooth;
         }
 
-        .scroll-indicator {
-            position: absolute;
-            bottom: 2rem;
-            left: 0;
-            right: 0;
-            margin: 0 auto;
-            width: 4rem;
-            height: 4rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            cursor: pointer;
-            opacity: 0;
-            animation: fadeInUp 1s ease-out 1s forwards;
-            transition: background-color 0.3s ease;
-        }
-
-        /* "Next" arrows on case sections sit above the video and are visible right away */
-        .case-study .scroll-indicator {
-            z-index: 2;
-            opacity: 1;
-            animation: none;
-            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
-        }
-
-        .scroll-indicator:hover {
-            background-color: rgba(255, 255, 255, 0.18);
-        }
-
-        .scroll-indicator:focus-visible {
-            outline: 2px solid var(--cream);
-            outline-offset: 4px;
-        }
-
-        .scroll-indicator span {
-            display: block;
-            width: 1.5rem;
-            height: 1.5rem;
-            border-left: 2px solid var(--cream);
-            border-bottom: 2px solid var(--cream);
-            transform: rotate(-45deg);
-            animation: scrollBounce 2s infinite;
-        }
-
         @keyframes fadeInUp {
             to {
                 opacity: 1;
@@ -298,18 +253,6 @@
             from {
                 opacity: 0;
                 transform: translateY(30px);
-            }
-        }
-
-        @keyframes scrollBounce {
-            0%, 20%, 50%, 80%, 100% {
-                transform: rotate(-45deg) translateY(0);
-            }
-            40% {
-                transform: rotate(-45deg) translateY(10px);
-            }
-            60% {
-                transform: rotate(-45deg) translateY(5px);
             }
         }
 
@@ -522,9 +465,7 @@
 
             .hero-eyebrow,
             .hero h1,
-            .hero-tagline,
-            .scroll-indicator,
-            .scroll-indicator span {
+            .hero-tagline {
                 animation: none;
                 opacity: 1;
             }
@@ -731,12 +672,6 @@
                 background: rgba(255, 255, 255, 0.96);
             }
 
-            /* Leave room under the card for the next arrow */
-            .case-study .case-content,
-            .case-study:nth-child(odd of .case-study) .case-content {
-                padding-bottom: 7rem;
-            }
-
             .case-study--banner .case-text {
                 grid-template-columns: 1fr;
                 padding: 2rem 1.5rem;
@@ -798,9 +733,6 @@
             <h1>Johan Björkman</h1>
             <p class="hero-tagline">Smarter marketing and content for&nbsp;all: <strong class="nowrap">human ideas at AI speed</strong>, from branding and strategy to 360&nbsp;media, creative work and&nbsp;influencers.</p>
         </div>
-        <a href="#elisa" class="scroll-indicator" aria-label="Scroll to my work">
-            <span aria-hidden="true"></span>
-        </a>
     </section>
 
     <main>
@@ -829,9 +761,6 @@
                 </a>
             </article>
         </div>
-        <a href="#oneplus" class="scroll-indicator" aria-label="Next: OnePlus">
-            <span aria-hidden="true"></span>
-        </a>
     </section>
 
     <!-- Case Study 2 -->
@@ -859,9 +788,6 @@
                 </a>
             </article>
         </div>
-        <a href="#republic" class="scroll-indicator" aria-label="Next: Republic">
-            <span aria-hidden="true"></span>
-        </a>
     </section>
 
     <!-- Case Study 3 -->
@@ -885,9 +811,6 @@
                 </a>
             </article>
         </div>
-        <a href="#more-work" class="scroll-indicator" aria-label="Next: More work">
-            <span aria-hidden="true"></span>
-        </a>
     </section>
 
     <!-- More work: many smaller projects collected on one page.
