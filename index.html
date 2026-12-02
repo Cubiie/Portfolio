@@ -336,15 +336,16 @@
             opacity: 1;
         }
 
-        /* Plain inline and empty, so it never adds a line-break point mid-word */
-        .tw-caret {
+        /* The caret is drawn on the last typed letter itself, so it never adds
+           an element to the line and can't wrap onto a row of its own */
+        .tw-ch.tw-cur {
             position: relative;
         }
 
-        .tw-caret::after {
+        .tw-ch.tw-cur::after {
             content: '';
             position: absolute;
-            left: 1px;
+            left: calc(100% + 1px);
             top: 0.1em;
             width: 2px;
             height: 1.15em;
@@ -1020,19 +1021,16 @@
             })(para);
 
             hero.classList.add('is-typing');
-            const caret = document.createElement('span');
-            caret.className = 'tw-caret';
-            caret.setAttribute('aria-hidden', 'true');
 
             let i = 0;
             function tick() {
+                if (i > 0) chars[i - 1].classList.remove('tw-cur');
                 const span = chars[i++];
-                span.classList.add('on');
-                span.after(caret);
+                span.classList.add('on', 'tw-cur');
                 if (i < chars.length) {
                     setTimeout(tick, /[.,:]/.test(span.textContent) ? 140 : 16);
                 } else {
-                    setTimeout(() => caret.remove(), 1200);
+                    setTimeout(() => span.classList.remove('tw-cur'), 1200);
                     hero.classList.replace('is-typing', 'is-typed');
                 }
             }
