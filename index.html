@@ -246,6 +246,10 @@
             height: auto;
             aspect-ratio: 560 / 561;
             margin: 0 auto 1.25rem;
+            /* Your head sits right of the image's middle (about 4.5% of its
+               width), so nudge the image left to line your face up with the
+               name and the link below */
+            translate: -4.5% 0;
             -webkit-mask-image:
                 linear-gradient(to bottom, #000 62%, transparent 98%),
                 linear-gradient(to right, transparent 0%, #000 22%);
