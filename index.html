@@ -314,6 +314,18 @@
             animation: fadeInUp 0.9s ease-out 2.1s forwards;
         }
 
+        .hero-facts a {
+            color: inherit;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s ease;
+        }
+
+        .hero-facts a:hover,
+        .hero-facts a:focus-visible {
+            border-bottom-color: currentColor;
+        }
+
         /* Typewriter: the script wraps each letter of the intro in a span and
            reveals them one by one; the full text is also kept for screen readers */
         .tw-ch {
@@ -324,15 +336,16 @@
             opacity: 1;
         }
 
-        /* Plain inline and empty, so it never adds a line-break point mid-word */
-        .tw-caret {
+        /* The caret is drawn on the last typed letter itself, so it never adds
+           an element to the line and can't wrap onto a row of its own */
+        .tw-ch.tw-cur {
             position: relative;
         }
 
-        .tw-caret::after {
+        .tw-ch.tw-cur::after {
             content: '';
             position: absolute;
-            left: 1px;
+            left: calc(100% + 1px);
             top: 0.1em;
             width: 2px;
             height: 1.15em;
@@ -851,11 +864,7 @@
             <p class="hero-tagline">Smarter marketing and content for&nbsp;all: <strong class="nowrap">human ideas at AI speed</strong>, from branding and strategy to 360&nbsp;media, creative work and&nbsp;influencers.</p>
             <div class="hero-about" id="about">
                 <p>I'm a marketing communications and media professional helping brands across B2C and B2B. My background spans in-house and agency work: device and subscription marketing at <strong>Elisa</strong>, launching and growing <strong>OnePlus</strong> in Finland, and PR and influencer work at <strong>Republic</strong> for clients like Sony PlayStation and Huawei.</p>
-                <ul class="hero-facts">
-                    <li>Helsinki area, Finland</li>
-                    <li>Finland &amp; the Nordics</li>
-                    <li>B2C &amp; B2B</li>
-                </ul>
+                <p class="hero-facts"><a href="#elisa">See my work below</a></p>
             </div>
         </div>
     </section>
@@ -1012,19 +1021,16 @@
             })(para);
 
             hero.classList.add('is-typing');
-            const caret = document.createElement('span');
-            caret.className = 'tw-caret';
-            caret.setAttribute('aria-hidden', 'true');
 
             let i = 0;
             function tick() {
+                if (i > 0) chars[i - 1].classList.remove('tw-cur');
                 const span = chars[i++];
-                span.classList.add('on');
-                span.after(caret);
+                span.classList.add('on', 'tw-cur');
                 if (i < chars.length) {
                     setTimeout(tick, /[.,:]/.test(span.textContent) ? 140 : 16);
                 } else {
-                    setTimeout(() => caret.remove(), 1200);
+                    setTimeout(() => span.classList.remove('tw-cur'), 1200);
                     hero.classList.replace('is-typing', 'is-typed');
                 }
             }
