@@ -629,57 +629,34 @@
             font-size: clamp(2.5rem, 6vw, 5rem);
             font-weight: 300;
             line-height: 1.1;
-            margin-bottom: 2.75rem;
-        }
-
-
-        .footer-cta {
-            display: inline-block;
-            padding: 1rem 2.5rem;
-            background: #FFFFFF;
-            border: 1px solid #FFFFFF;
-            border-radius: 999px;
-            color: var(--ink);
-            font-weight: 500;
-            box-shadow: 0 14px 34px rgba(11, 37, 69, 0.3);
-            text-decoration: none;
-            font-size: 1.125rem;
-            letter-spacing: 0.03em;
-            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-            margin-bottom: 3rem;
-            overflow-wrap: anywhere;
-        }
-
-        .footer-cta:hover,
-        .footer-cta:focus-visible {
-            background: var(--ink);
-            color: #FFFFFF;
-            border-color: var(--ink);
-            transform: translateY(-2px);
+            margin-bottom: 2rem;
         }
 
         .footer-links {
             display: flex;
-            justify-content: center;
-            gap: 2.5rem;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
             margin-bottom: 5rem;
-            flex-wrap: wrap;
         }
 
         .footer-links a {
+            padding: 0.5rem 0;
             color: #FFFFFF;
-            text-decoration: none;
-            font-size: 0.9375rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            opacity: 0.9;
-            transition: color 0.3s ease, opacity 0.3s ease;
+            font-size: 1.25rem;
+            letter-spacing: 0.02em;
+            text-decoration: underline;
+            text-decoration-color: rgba(255, 255, 255, 0.5);
+            text-decoration-thickness: 1px;
+            text-decoration-skip-ink: none;
+            text-underline-offset: 0.45em;
+            transition: color 0.3s ease, text-decoration-color 0.3s ease;
         }
 
         .footer-links a:hover,
         .footer-links a:focus-visible {
             color: var(--sky);
-            opacity: 1;
+            text-decoration-color: currentColor;
         }
 
         .footer-bottom {
@@ -827,7 +804,6 @@
             }
 
             .footer-links {
-                gap: 1.5rem 2rem;
                 margin-bottom: 3.5rem;
             }
 
@@ -961,8 +937,8 @@
     <!-- Footer -->
     <footer class="footer" id="contact">
         <h2>Let's Work Together</h2>
-        <a class="footer-cta" href="mailto:johan-b@outlook.com">johan-b@outlook.com</a>
-        <nav class="footer-links" aria-label="Social links">
+        <nav class="footer-links" aria-label="Contact links">
+            <a href="mailto:johan-b@outlook.com">johan-b@outlook.com</a>
             <a href="https://www.linkedin.com/in/johansbjorkman/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </nav>
         <div class="footer-bottom">
