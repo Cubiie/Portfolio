@@ -244,19 +244,19 @@
             display: block;
             width: 22rem;
             height: auto;
-            aspect-ratio: 560 / 561;
+            aspect-ratio: 1;
             margin: 0 auto 1.25rem;
-            /* Your head sits right of the image's middle (about 4.5% of its
-               width), so nudge the image left to line your face up with the
-               name and the link below */
-            translate: -4.5% 0;
+            /* Your head sits a little left of the image's middle (about 3.3%
+               of its width), so nudge the image right to line your face up
+               with the name and the link below */
+            translate: 3.3% 0;
             -webkit-mask-image:
                 linear-gradient(to bottom, #000 62%, transparent 98%),
-                linear-gradient(to right, transparent 0%, #000 22%);
+                linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
             -webkit-mask-composite: source-in;
             mask-image:
                 linear-gradient(to bottom, #000 62%, transparent 98%),
-                linear-gradient(to right, transparent 0%, #000 22%);
+                linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
             mask-composite: intersect;
             opacity: 0;
             animation: fadeInUp 0.9s ease-out 0.1s forwards;
@@ -858,7 +858,7 @@
     <section class="hero">
         <div class="hero-bg"></div>
         <div class="hero-content">
-            <img class="hero-photo" src="johan.webp" width="560" height="561" alt="Johan Björkman" fetchpriority="high">
+            <img class="hero-photo" src="johan-smile.webp" width="704" height="704" alt="Johan Björkman" fetchpriority="high">
             <h1>Johan Björkman</h1>
             <p class="hero-eyebrow">AI-Fluent MarCom &amp; Media Pro</p>
             <div class="hero-about" id="about">
